@@ -34,26 +34,32 @@ struct Graph {
 };
 
 int main() {
-	int n = 100;
+	int n = 50;
 	Graph g(makeRandomGraph(n, 0.3));
 
 	auto* threadManager = new HC::ThreadManager();
 	auto* hc = new HC::HamiltonianCycle(g.adj(), n, NUMBER_OF_THREADS, threadManager);
 
+	auto start = std::chrono::high_resolution_clock::now();
 	if (hc->sequentialApproach()) {
-		std::cout << "Sequential approach is true" << std::endl;
 		hc->printPath();
 	} else {
 		std::cout << "No cycle found... :((" << std::endl;
 	}
+	auto stop = std::chrono::high_resolution_clock::now();
+	auto duration = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
+	std::cout << duration.count() << " microseconds" << std::endl;
 
+	start = std::chrono::high_resolution_clock::now();
 	HC::HamiltonianCycle::parallelApproach(hc, threadManager);
 	if (threadManager->stop) {
-		std::cout << "Parallel approach is true" << std::endl;
 		threadManager->hc->printPath();
 	} else {
 		std::cout << "No cycle found... :((" << std::endl;
 	}
+	stop = std::chrono::high_resolution_clock::now();
+	duration = std::chrono::duration_cast<std::chrono::microseconds>(stop - start);
+	std::cout << duration.count() << " microseconds" << std::endl;
 
 	delete threadManager;
 	return 0;

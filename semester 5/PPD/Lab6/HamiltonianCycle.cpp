@@ -90,7 +90,7 @@ bool HC::HamiltonianCycle::__parallelApproach(HamiltonianCycle* hc) {
 				newHC->path.push_back(elem);
 				hc->threadChildren -= newThreadChildren;
 
-				globalThreadManager->QueueWorker([&newHC, elem] {
+				globalThreadManager->QueueWorker([newHC] {
 					if (HamiltonianCycle::__parallelApproach(newHC))
 						newHC->threadManager->Stop(newHC);
 					else {
@@ -107,7 +107,7 @@ bool HC::HamiltonianCycle::__parallelApproach(HamiltonianCycle* hc) {
 void HC::HamiltonianCycle::parallelApproach(HamiltonianCycle *hc, ThreadManager *threadManager) {
 	hc->path.clear();
 	hc->path.push_back(0);
-	threadManager->QueueWorker([&] {
+	threadManager->QueueWorker([&hc] {
 		if (HamiltonianCycle::__parallelApproach(hc))
 			hc->threadManager->Stop(hc);
 		else {

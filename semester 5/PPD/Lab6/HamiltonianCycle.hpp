@@ -76,8 +76,10 @@ namespace HC {
 		std::atomic_bool stop{false};
 		HamiltonianCycle* hc;
 		explicit ThreadManager();
+
 		/// terminated all the threads
 		void Stop(HamiltonianCycle* answer);
+
 		/// takes an HamiltonianCycle::parallelApproach and keep track of it
 		void QueueWorker(const std::function<void()>& job);
 		void Wait() const;
