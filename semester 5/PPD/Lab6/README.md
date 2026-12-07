@@ -54,3 +54,6 @@ bool HC::HamiltonianCycle::__parallelApproach(HamiltonianCycle* hc) {
 ```
 
 ### Results
+![img.png](img.png)
+
+![plot.png](plot.png)
