@@ -43,7 +43,7 @@ This repository houses all of the projects I've completed for university up to t
 ### :file_folder: Semester 5: <br>
 > :computer:[Formal Languages ​​and Compilation Techniques](semester%205/LFTC) <br>
 > :bicyclist:[Parallel and Distributed Programming](semester%205/PPD) <br>
-> :iphone:Mobile Programming <br>
+> :iphone:[Mobile Programming](https://github.com/Crocodin/Bussin-Buses) <br>
 > :mortar_board:Intelligent Methods for Solving Real-World Problems <br>
 > :smirk:Cloud Architecture <br>
 > :kimono:DPPD - Computer-assisted instruction <br>
