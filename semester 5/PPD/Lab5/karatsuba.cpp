@@ -113,7 +113,7 @@ void run(Task* t, int depth, ThreadPool& pool, std::latch& done) {
 		k->slot = i;
 		t->kids[i] = std::move(k);
 	}
-	for (int i = 0; i < 3; i++) {                       // the recursive calls become jobs
+	for (int i = 0; i < 3; i++) {                       // recursive => jobs
 		Task* kid = t->kids[i].get();
 		pool.QueueJob([kid, depth, &pool, &done] { run(kid, depth - 1, pool, done); });
 	}
